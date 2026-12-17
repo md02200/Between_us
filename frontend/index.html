@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8d7e3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Between Us</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/fonts.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="bg-bloom" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-4.35-9.2-8.2C.8 10.1 1.5 6.6 4.4 5.3 6.3 4.5 8.4 5.2 12 8.4c3.6-3.2 5.7-3.9 7.6-3.1 2.9 1.3 3.6 4.8 1.6 7.5C18.5 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h1 data-i18n="appTitle">Between Us</h1>
+      </div>
+      <button class="scores-chip" id="scoresBtn" type="button" aria-label="Scores" hidden>
+        <svg viewBox="0 0 24 24"><path d="M7 3h10v4h4v4c0 5.25-3.4 8.9-9 10.5C6.4 19.9 3 16.25 3 11V7h4V3zm2 2v2h6V5H9z"/></svg>
+        <span id="scoreSummary">0</span>
+      </button>
+      <button class="icon-btn" id="exitBtn" type="button" aria-label="Exit" hidden>
+        <svg viewBox="0 0 24 24"><path d="M10 5v2H6v10h4v2H4V5h6zm9.6 7-3.3-3.3 1.4-1.4L23.4 12l-5.7 5.7-1.4-1.4L19.6 13H10v-2h9.6z"/></svg>
+      </button>
+    </header>
+    <div class="timer" id="timer" aria-hidden="true"><div class="timer-bar" id="timerBar"></div></div>
+    <main class="main">
+      <p class="hint turn-progress" id="turnProgress" hidden></p>
+      <section class="screen active" id="screen-home">
+        <div class="hero">
+          <h2 data-i18n="appTitle">Between Us</h2>
+          <p data-i18n="tagline">Ask. Answer. Fall a little closer.</p>
+        </div>
+        <div class="card">
+          <label for="playerName" data-i18n="yourName">Your name</label>
+          <input id="playerName" maxlength="20" dir="auto" autocomplete="nickname">
+          <button class="btn btn-primary" id="createBtn" type="button" data-i18n="createRoom">Create room</button>
+          <div class="card" style="margin-top:14px;box-shadow:none;padding:0;background:transparent;border:0">
+            <label for="roomCode" data-i18n="roomCode">Room code</label>
+            <input id="roomCode" maxlength="8" autocapitalize="characters" dir="ltr">
+            <button class="btn btn-ghost" id="joinBtn" type="button" data-i18n="joinRoom">Join room</button>
+          </div>
+        </div>
+        <div class="card">
+          <label data-i18n="language">Language</label>
+          <div class="lang-grid" id="langGrid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-lobby">
+        <h2 class="phase-title" data-i18n="lobby">Waiting room</h2>
+        <p class="hint" id="lobbyHint"></p>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <strong id="roomLabel"></strong>
+            <span class="badge" id="connBadge"><span class="status-dot" id="connDot"></span></span>
+          </div>
+        </div>
+        <div class="card">
+          <label data-i18n="players">Players</label>
+          <div class="player-list" id="lobbyPlayers"></div>
+        </div>
+        <div class="card" id="roundsCard">
+          <label data-i18n="roundsLabel">Questions per player</label>
+          <div class="lang-grid" id="roundsGrid"></div>
+        </div>
+        <button class="btn btn-ghost" id="inviteBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M16 4h2v2h2v2h-2v2h-2V8h-2V6h2V4zM8 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8 12H4a6 6 0 0 1 6-6h4c.7 0 1.4.12 2 .34A5.98 5.98 0 0 0 10 20h6z"/></svg>
+          <span data-i18n="invite">Invite friends</span>
+        </button>
+        <button class="btn btn-primary" id="startBtn" type="button" data-i18n="startGame">Start game</button>
+      </section>
+
+      <section class="screen" id="screen-question">
+        <h2 class="phase-title" id="questionTitle"></h2>
+        <p class="hint" id="questionHint"></p>
+        <div id="questionForm">
+          <label for="questionText" data-i18n="writeQuestion">Write a question</label>
+          <textarea id="questionText" maxlength="280" dir="auto"></textarea>
+          <button class="btn btn-primary" id="sendQuestionBtn" type="button" data-i18n="sendQuestion">Send question</button>
+        </div>
+        <div id="questionWait" class="center" hidden>
+          <div class="wait-pulse"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-answering">
+        <h2 class="phase-title" data-i18n="answering">Answering time</h2>
+        <div class="question-bubble" id="answerQuestion" dir="auto"></div>
+        <p class="hint" id="answerMeta"></p>
+        <div id="answerForm">
+          <label for="answerText" data-i18n="yourAnswer">Your answer</label>
+          <textarea id="answerText" maxlength="280" dir="auto"></textarea>
+          <button class="btn btn-primary" id="sendAnswerBtn" type="button" data-i18n="sendAnswer">Send answer</button>
+        </div>
+        <div id="answerWait" class="center" hidden>
+          <div class="wait-pulse"></div>
+          <p class="hint" id="answerWaitText"></p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-ranking">
+        <h2 class="phase-title" id="rankingTitle"></h2>
+        <div class="question-bubble" id="rankQuestion" dir="auto"></div>
+        <div id="rankList"></div>
+      </section>
+
+      <section class="screen" id="screen-scoring">
+        <h2 class="phase-title" data-i18n="roundResults">Round results</h2>
+        <p class="hint" data-i18n="nextTurn">Next turn soon</p>
+        <div class="question-bubble" id="scoreQuestion" dir="auto"></div>
+        <div id="scoreList"></div>
+      </section>
+
+      <section class="screen" id="screen-finished">
+        <h2 class="phase-title" data-i18n="gameOver">Game over</h2>
+        <p class="winner-banner" id="winnerBanner" dir="auto"></p>
+        <div class="player-list" id="finalList"></div>
+        <p class="hint" id="finishedHint"></p>
+        <button class="btn btn-primary" id="playAgainBtn" type="button" data-i18n="playAgain">Play again</button>
+      </section>
+    </main>
+
+    <div class="sheet" id="scoreSheet">
+      <div class="sheet-card">
+        <div class="sheet-handle"></div>
+        <h3 data-i18n="scores">Scores</h3>
+        <div class="player-list" id="sheetPlayers"></div>
+        <button class="btn btn-ghost danger" id="endGameBtn" type="button" data-i18n="endGame" hidden>End game</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/js/vendor/socket.io.min.js"></script>
+  <script src="/js/i18n.js?v=3"></script>
+  <script src="/js/app.js?v=3"></script>
+</body>
+</html>

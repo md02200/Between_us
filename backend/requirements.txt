@@ -1,0 +1,4 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-socketio==5.11.4
+python-engineio==4.11.2
